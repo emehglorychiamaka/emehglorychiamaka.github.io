@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emeh Glory Chiamaka — Business Data Analyst & Power BI Developer</title>
+  <style>
+    :root {
+      --bg: #f4f2ed;
+      --surface: #ffffff;
+      --ink: #1f2421;
+      --muted: #5c6660;
+      --accent: #1e4d3b;
+      --accent-hover: #163a2c;
+      --border: #d8d3c8;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(244, 242, 237, 0.96);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .btn-cv {
+      background: var(--accent);
+      color: #ffffff !important;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-weight: 600 !important;
+    }
+    .btn-cv:hover { background: var(--accent-hover); }
+
+    /* Main Container */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin: 0 0 10px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
+    }
+    .hero p.lead {
+      max-width: 680px;
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin: 0 0 26px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+    }
+    .btn-outline:hover { background: #e8e5dd; }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-size: 1.45rem;
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .card p:last-child { margin-bottom: 0; }
+    .card img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .card a.link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .card a.link:hover { text-decoration: underline; }
+
+    /* Experience List */
+    .exp-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .exp-role { font-weight: 700; font-size: 1.02rem; }
+    .exp-date { color: var(--muted); font-size: 0.88rem; }
+    .exp-org { color: var(--accent); font-weight: 600; font-size: 0.92rem; margin-bottom: 8px; }
+    .exp-item ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.94rem; }
+
+    /* Footer */
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#home" class="brand">Emeh Glory Chiamaka</a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+        <!-- Upload your CV PDF named Emem_Glory_Chamaka_CV.pdf to the same repo -->
+        <a href="Emeh_Glory_Chiamaka_CV.pdf" class="btn-cv" download>Download My CV</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Home / Hero -->
+    <section id="home" class="hero">
+      <p class="eyebrow">Business Data Analyst · Power BI Developer · Data Entry Specialist</p>
+      <h1>Hello, my name is Emeh Glory Chiamaka.</h1>
+      <p class="lead">
+        I transform raw data into meaningful insights through accurate data entry, data validation,
+        data analysis, visualization, and business intelligence—helping organizations make informed
+        business decisions.
+      </p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="card">
+        <p style="color: var(--ink); font-size: 1rem;">
+          Hi, I am <strong>Emeh Glory Chiamaka</strong>, a Business Data Analyst passionate about
+          turning messy, unstructured records into reliable reports and clear visual dashboards.
+          Whether auditing thousands of financial ledger rows, building star schemas in Power BI,
+          or maintaining high-accuracy databases, I focus on data integrity first so every decision
+          is backed by numbers leaders can trust.
+        </p>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Excel</h3>
+          <p>PivotTables, lookup &amp; statistical functions, data cleaning, and automated reporting trackers.</p>
+        </div>
+        <div class="card">
+          <h3>Power BI</h3>
+          <p>Interactive dashboards, star schema modeling, DAX measures, and executive P&amp;L reporting.</p>
+        </div>
+        <div class="card">
+          <h3>SQL</h3>
+          <p>Querying relational databases, filtering, joins, aggregations, and data extraction.</p>
+        </div>
+        <div class="card">
+          <h3>Power Query</h3>
+          <p>Data profiling, handling nulls/duplicates, schema standardization, and ETL automation.</p>
+        </div>
+        <div class="card">
+          <h3>Data Quality</h3>
+          <p>Accurate data entry, validation checks, reconciliation, and documentation of assumptions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid-2">
+        <div class="card">
+          <!-- Upload finsight-dashboard.png and remove the comment arrows below to show your screenshot -->
+          <!-- <img src="finsight-dashboard.png" alt="FinSight Financial Analytics Power BI Dashboard" /> -->
+          <div class="tag-row">
+            <span class="tag">Power BI</span>
+            <span class="tag">Power Query</span>
+            <span class="tag">DAX</span>
+            <span class="tag">FinTech / Finance</span>
+          </div>
+          <h3>FinSight Financial Analytics Dashboard</h3>
+          <p>
+            Audited and cleaned 4,500 financial transactions across 8 branches, modeled a 5-table
+            star schema with a dynamic DAX calendar, and built an executive P&amp;L dashboard uncovering
+            margin compression and cost drivers from 2024 to 2025.
+          </p>
+          <a href="#" class="link">View Project Details →</a>
+        </div>
+
+        <div class="card">
+          <!-- <img src="health-analytics.png" alt="Health Analytics Dashboard" /> -->
+          <div class="tag-row">
+            <span class="tag">Data Analysis</span>
+            <span class="tag">Visualization</span>
+            <span class="tag">Health Analytics</span>
+          </div>
+          <h3>Health Analytics Project</h3>
+          <p>
+            Structured and analyzed health records to track key risk indicators, surface trends
+            clearly, and present actionable summaries for non-technical stakeholders.
+          </p>
+          <a href="#" class="link">View Project Details →</a>
+        </div>
+
+        <div class="card">
+          <div class="tag-row">
+            <span class="tag">Excel</span>
+            <span class="tag">Data Quality</span>
+          </div>
+          <h3>Add Your Next Project Here</h3>
+          <p>
+            Replace this text with the business problem, tools used, key finding, and a link to
+            your workbook, report, or GitHub repository.
+          </p>
+          <a href="#" class="link">View Project Details →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-role">Your Job Title / Role</span>
+          <span class="exp-date">Month Year – Present</span>
+        </div>
+        <div class="exp-org">Organization Name · Location</div>
+        <ul>
+          <li>Replace with a concrete task or achievement (e.g., maintained and validated X records with Y% accuracy).</li>
+          <li>Add a second bullet showing how your work supported reporting or business decisions.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-role">Previous Role Title</span>
+          <span class="exp-date">Month Year – Month Year</span>
+        </div>
+        <div class="exp-org">Organization Name · Location</div>
+        <ul>
+          <li>Describe key data entry, spreadsheet, or reporting responsibilities.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Certification Name</h3>
+          <p>Issuing Organization · Year</p>
+        </div>
+        <div class="card">
+          <h3>Certification Name</h3>
+          <p>Issuing Organization · Year</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Get in Touch -->
+    <section id="contact">
+      <h2>Get in Touch</h2>
+      <div class="card">
+        <p style="color: var(--ink); font-size: 1rem;">
+          I'm open to opportunities, collaboration, and conversations around data entry,
+          data analysis, and business intelligence.
+        </p>
+        <div class="cta-row" style="margin-top: 16px;">
+          <a href="mailto:youremail@example.com" class="btn btn-primary">Email Me</a>
+          <a href="https://linkedin.com/in/yourprofile" target="_blank" class="btn btn-outline">LinkedIn</a>
+          <a href="https://github.com/yourusername" target="_blank" class="btn btn-outline">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Emeh Glory Chiamaka. Built and hosted on GitHub Pages.
+  </footer>
+
+</body>
+</html>
